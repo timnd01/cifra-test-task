@@ -1,0 +1,246 @@
+.news-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.9fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.hero__copy,
+.meta-card,
+.news-card,
+.state-card {
+  background: #fff;
+  border: 1px solid rgba(19, 34, 56, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 18px 50px rgba(19, 34, 56, 0.08);
+}
+
+.hero__copy {
+  padding: 1.6rem;
+  background:
+    radial-gradient(circle at top left, rgba(18, 96, 204, 0.16), transparent 30%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(244, 247, 251, 0.95));
+}
+
+.eyebrow {
+  margin: 0 0 0.7rem;
+  color: #0f8b8d;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  color: #132238;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+}
+
+.hero__text {
+  margin: 0.85rem 0 0;
+  max-width: 760px;
+  color: #556477;
+  line-height: 1.7;
+}
+
+.hero__meta {
+  display: grid;
+  gap: 1rem;
+}
+
+.meta-card {
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.meta-card > span {
+  color: #556477;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.meta-card strong {
+  color: #132238;
+  font-size: 2rem;
+}
+
+.meta-card.accent {
+  background: linear-gradient(180deg, rgba(18, 96, 204, 0.06), rgba(15, 139, 141, 0.08));
+}
+
+.meta-inline {
+  font-size: 1.05rem;
+}
+
+.view-toggles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.view-toggles button,
+.state-actions button {
+  border: 0;
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.view-toggles button {
+  background: rgba(255, 255, 255, 0.85);
+  color: #425163;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.view-toggles button.active {
+  background: linear-gradient(135deg, #1260cc 0%, #0f8b8d 100%);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(18, 96, 204, 0.18);
+}
+
+.view-toggles .material-symbols-outlined {
+  color: inherit;
+  font-size: 1.35rem;
+  line-height: 1;
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 500,
+    'GRAD' 0,
+    'opsz' 24;
+}
+
+.news-card h3 {
+  margin: 1rem 0 0.8rem;
+  color: #132238;
+  line-height: 1.25;
+}
+
+.news-card p,
+.state-card p {
+  margin: 0;
+  color: #556477;
+  line-height: 1.7;
+}
+
+.news-stream.list-view {
+  display: grid;
+  gap: 1rem;
+}
+
+.news-stream.grid-view {
+  column-count: 3;
+  column-gap: 1.25rem;
+}
+
+.news-card {
+  padding: 1.35rem;
+}
+
+.news-stream.grid-view .news-card {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  break-inside: avoid;
+}
+
+.news-card p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.news-stream.list-view .news-card {
+  display: block;
+}
+
+.news-stream.list-view .news-card h3 {
+  margin-top: 0;
+}
+
+.state-card {
+  padding: 1.4rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.state-card.loading {
+  background: linear-gradient(135deg, rgba(18, 96, 204, 0.06), rgba(15, 139, 141, 0.08));
+}
+
+.state-card.error {
+  background: #fff1f2;
+}
+
+.loader-line {
+  height: 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(18, 96, 204, 0.16), rgba(15, 139, 141, 0.28));
+}
+
+.loader-line.short {
+  width: 55%;
+}
+
+.state-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.primary {
+  color: #fff;
+  background: linear-gradient(135deg, #1260cc 0%, #0f8b8d 100%);
+}
+
+.secondary {
+  color: #132238;
+  background: #eef3f9;
+}
+
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .news-stream.grid-view {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 760px) {
+  .news-page {
+    padding: 1rem;
+  }
+
+  .news-stream.grid-view {
+    column-count: 1;
+  }
+
+  .news-stream.list-view .news-card {
+    grid-template-columns: 1fr;
+  }
+
+  .news-stream.list-view .news-card h3,
+  .news-stream.list-view .news-card p {
+    grid-column: auto;
+  }
+
+  .state-actions {
+    flex-direction: column;
+  }
+}

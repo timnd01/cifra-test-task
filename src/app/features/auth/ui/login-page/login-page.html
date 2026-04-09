@@ -1,0 +1,32 @@
+<section class="login-page">
+  <div class="login-card">
+    <div class="login-copy">
+      <p class="eyebrow">Cifra</p>
+      <h1>Авторизация</h1>
+    </div>
+
+    <form class="login-form" [formGroup]="loginForm" (ngSubmit)="submit()">
+      <label class="field">
+        <span>Логин</span>
+        <input type="text" formControlName="username" placeholder="Введите логин" />
+      </label>
+
+      <label class="field">
+        <span>Пароль</span>
+        <input type="password" formControlName="password" placeholder="Введите пароль" />
+      </label>
+
+      @if (errorMessage(); as error) {
+        <p class="form-error">{{ error }}</p>
+      }
+
+      <button class="submit-button" type="submit" [disabled]="isSubmitting()">
+        @if (isSubmitting()) {
+          Входим...
+        } @else {
+          Войти
+        }
+      </button>
+    </form>
+  </div>
+</section>

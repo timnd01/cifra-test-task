@@ -1,0 +1,54 @@
+<header class="header-shell">
+  <nav class="header" aria-label="Основная навигация">
+    <a class="brand" routerLink="/news" (click)="closeMenu()">
+      <span class="brand__mark">Cifra</span>
+      <span class="brand__copy">
+        <strong>Cifra NewsMap</strong>
+        <small>{{ authLabel() }}</small>
+      </span>
+    </a>
+
+    <button
+      class="hamburger"
+      type="button"
+      aria-label="Открыть меню"
+      [attr.aria-expanded]="isMenuOpen()"
+      aria-controls="header-menu"
+      [class.active]="isMenuOpen()"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+    </button>
+
+    <div class="backdrop" [class.open]="isMenuOpen()" (click)="closeMenu()"></div>
+
+    <div class="menu" id="header-menu" [class.open]="isMenuOpen()">
+      <ul class="nav-links">
+        <li>
+          <a
+            routerLink="/news"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeMenu()"
+            >Новости</a
+          >
+        </li>
+
+        @if (isLoggedIn()) {
+          <li>
+            <a routerLink="/map" routerLinkActive="active" (click)="closeMenu()">Карта</a>
+          </li>
+        }
+      </ul>
+
+      <div class="actions">
+        @if (isLoggedIn()) {
+          <span class="auth-pill">Авторизован</span>
+          <button class="action-button secondary" type="button" (click)="logout()">Выйти</button>
+        } @else {
+          <a class="action-button primary" routerLink="/login" (click)="closeMenu()">Войти</a>
+        }
+      </div>
+    </div>
+  </nav>
+</header>

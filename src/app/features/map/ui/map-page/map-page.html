@@ -1,0 +1,79 @@
+<section class="map-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">OpenStreetMap</p>
+      <h1>Карта</h1>
+    </div>
+
+    <div class="stats-card">
+      <span class="stats-label">Точек на карте</span>
+      <strong>{{ pointsCount() }}</strong>
+    </div>
+  </header>
+
+  <div class="map-layout">
+    <div class="map-shell">
+      <div class="map-toolbar">
+        @if (isLoading()) {
+          <span class="status">Загружаем точки...</span>
+        } @else {
+          <span class="status success">Карта готова к работе</span>
+        }
+      </div>
+
+      <app-map-canvas
+        [positions]="positions()"
+        [draftCoordinates]="selectedCoordinates()"
+        (pointSelected)="selectCoordinates($event)"
+      />
+    </div>
+
+    <aside class="side-panel">
+      @if (error(); as currentError) {
+        <div class="feedback error">
+          <p>{{ currentError }}</p>
+          <button type="button" (click)="clearError()">Скрыть</button>
+        </div>
+      }
+
+      @if (selectedCoordinates(); as coordinates) {
+        <div class="panel-card">
+          <p class="panel-title">Новая точка</p>
+          <p class="panel-copy">
+            Вы выбрали координаты <strong>{{ coordinates.latitude | number: '1.4-6' }}</strong> /
+            <strong>{{ coordinates.longitude | number: '1.4-6' }}</strong
+            >.
+          </p>
+
+          <form class="point-form" [formGroup]="pointForm" (ngSubmit)="submitPoint()">
+            <label class="field">
+              <span>Название точки</span>
+              <input type="text" formControlName="name" placeholder="Например, Офис на Мира" />
+              @if (pointForm.controls.name.touched && pointForm.controls.name.invalid) {
+                <small>Введите название до 60 символов.</small>
+              }
+            </label>
+
+            <div class="form-actions">
+              <button class="primary" type="submit" [disabled]="isSaving()">
+                @if (isSaving()) {
+                  Сохраняем...
+                } @else {
+                  Сохранить точку
+                }
+              </button>
+              <button class="secondary" type="button" (click)="cancelDraft()">Отмена</button>
+            </div>
+          </form>
+        </div>
+      } @else {
+        <div class="panel-card helper">
+          <p class="panel-title">Как добавить точку</p>
+          <p class="panel-copy">
+            Кликните по любой области карты, затем введите название и сохраните маркер.
+          </p>
+        </div>
+      }
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,85 @@
+<section class="news-page">
+  <header class="hero">
+    <div class="hero__copy">
+      <p class="eyebrow">Public Feed</p>
+      <h1>Новости проекта</h1>
+      <p class="hero__text">
+        Публичная лента доступна всем пользователям. После авторизации появляется переключение
+        режимов отображения и доступ к карте.
+      </p>
+    </div>
+
+    <div class="hero__meta">
+      <div class="meta-card">
+        <span>Публикаций</span>
+        <strong>{{ newsCount() }}</strong>
+      </div>
+
+      @if (isLoggedIn()) {
+        <div class="meta-card accent">
+          <span>Режим просмотра</span>
+          <div class="view-toggles">
+            <button
+              type="button"
+              [class.active]="viewMode() === 'list'"
+              (click)="setView('list')"
+              aria-label="Список"
+              title="Список"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">list</span>
+            </button>
+            <button
+              type="button"
+              [class.active]="viewMode() === 'grid'"
+              (click)="setView('grid')"
+              aria-label="Плитка"
+              title="Плитка"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">grid_view</span>
+            </button>
+          </div>
+        </div>
+      } @else {
+        <div class="meta-card accent">
+          <span>Переключение режимов отображения</span>
+          <strong class="meta-inline">Доступно после входа</strong>
+        </div>
+      }
+    </div>
+  </header>
+
+  @if (newsStore.isLoading()) {
+    <section class="state-card loading">
+      <p>Загружаем новости...</p>
+      <div class="loader-line"></div>
+      <div class="loader-line short"></div>
+    </section>
+  } @else if (newsStore.error(); as error) {
+    <section class="state-card error">
+      <p>{{ error }}</p>
+      <div class="state-actions">
+        <button type="button" class="primary" (click)="reloadNews()">Повторить</button>
+        <button type="button" class="secondary" (click)="clearError()">Скрыть</button>
+      </div>
+    </section>
+  } @else {
+    <div
+      class="news-stream"
+      [ngClass]="{
+        'grid-view': viewMode() === 'grid' && isLoggedIn(),
+        'list-view': viewMode() === 'list' || !isLoggedIn(),
+      }"
+    >
+      @for (item of newsStore.items(); track item.id) {
+        <article class="news-card">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.content }}</p>
+        </article>
+      } @empty {
+        <section class="state-card empty">
+          <p>Новостей пока нет.</p>
+        </section>
+      }
+    </div>
+  }
+</section>
